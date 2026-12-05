@@ -1,0 +1,43 @@
+{
+  "$comment": "今動いていて、消えたら困る機能の一覧（正本: https://github.com/kimito-link/web-ios-android/blob/main/docs/ai-rules/11_NO_REGRESSION.md）。修正のたびに check-features-alive.mjs が全部そろっているか確かめる。新しい機能を作ったらここに足す。消すときは外して PR 本文に「消してよい: 機能名（理由）」を書く。",
+  "features": [
+    {
+      "name": "トップページ（推測ブロックチェッカーの入口）",
+      "anchors": [
+        { "file": "index.html", "contains": "君斗りんくの推測ブロックチェッカー" }
+      ],
+      "smoke": [{ "path": "/", "contains": "推測ブロックチェッカー" }]
+    },
+    {
+      "name": "2人のユーザー名を入れる欄",
+      "anchors": [
+        { "file": "index.html", "contains": "id=\"userA\"" },
+        { "file": "index.html", "contains": "id=\"userB\"" }
+      ],
+      "smoke": [{ "path": "/", "contains": "id=\"userA\"" }]
+    },
+    {
+      "name": "ブロック疑い度を計算するボタンと計算",
+      "anchors": [
+        { "file": "index.html", "contains": "onclick=\"analyze()\"" },
+        { "file": "index.html", "contains": "function analyze" },
+        { "file": "index.html", "contains": "function calculateMetrics" }
+      ]
+    },
+    {
+      "name": "結果の表示（点数・レーダーチャート・指標）",
+      "anchors": [
+        { "file": "index.html", "contains": "id=\"totalScore\"" },
+        { "file": "index.html", "contains": "id=\"radarChart\"" },
+        { "file": "index.html", "contains": "id=\"metricsGrid\"" }
+      ]
+    },
+    {
+      "name": "乗っ取り詐欺への注意書き",
+      "anchors": [
+        { "file": "index.html", "contains": "乗っ取り詐欺に注意" }
+      ],
+      "smoke": [{ "path": "/", "contains": "乗っ取り詐欺に注意" }]
+    }
+  ]
+}
